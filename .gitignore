@@ -1,0 +1,4 @@
+core/*.pth
+data/models/*.pth
+data/processed/
+data/datasets/
