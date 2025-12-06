@@ -1,0 +1,15 @@
+{
+  "total_samples": 100,
+  "train_samples": 70,
+  "val_samples": 15,
+  "test_samples": 15,
+  "datasets": [
+    "HouseExpo",
+    "RPLAN"
+  ],
+  "split_ratio": [
+    0.7,
+    0.15,
+    0.15
+  ]
+}

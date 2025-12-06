@@ -1,95 +1,200 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartSpaces - AI Floor Plan Generator</title>
+    <title>SmartSpaces AI | Intelligent Floor Plan Generator</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🏠 SmartSpaces</h1>
-            <p>AI-Powered Architectural Planning & Floor Plan Optimization</p>
-        </div>
+    <!-- Landing Section -->
+    <section id="landing" class="landing-section">
+        <div class="landing-container">
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <span class="logo">🏠</span>
+                    <span class="brand-name">SmartSpaces AI</span>
+                </div>
+            </nav>
 
-        <div class="main-content">
-            <!-- Input Section -->
-            <div class="input-section">
-                <h2>Design Your Space</h2>
-                
-                <form id="inputForm">
-                    <!-- Room Requirements -->
-                    <div class="form-group">
-                        <label for="bedrooms">Number of Bedrooms:</label>
-                        <input type="number" id="bedrooms" name="bedrooms" min="1" max="10" value="2" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="bathrooms">Number of Bathrooms:</label>
-                        <input type="number" id="bathrooms" name="bathrooms" min="1" max="5" value="1" required>
-                    </div>
-
-                    <!-- Input Type Selection -->
-                    <div class="form-group">
-                        <label>Input Method:</label>
-                        <div class="radio-group">
-                            <div class="radio-option">
-                                <input type="radio" id="dimensionsRadio" name="inputType" value="dimensions" checked>
-                                <label for="dimensionsRadio">Site Dimensions</label>
-                            </div>
-                            <div class="radio-option">
-                                <input type="radio" id="photoRadio" name="inputType" value="photo">
-                                <label for="photoRadio">Floor Plan Photo</label>
-                            </div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Transform Your Space with 
+                        <span class="gradient-text">AI-Powered</span>
+                        Floor Plans
+                    </h1>
+                    <p class="hero-description">
+                        Generate professional, optimized floor plans in seconds. 
+                        Our intelligent system creates custom layouts based on your requirements, 
+                        dimensions, or existing floor plans.
+                    </p>
+                    <div class="hero-features">
+                        <div class="feature">
+                            <span class="feature-icon">🎯</span>
+                            <span>Smart Room Placement</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">📐</span>
+                            <span>Dimension-Aware</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">⚡</span>
+                            <span>Instant Generation</span>
                         </div>
                     </div>
-
-                    <!-- Dimensions Input -->
-                    <div id="dimensionsSection" class="form-group">
-                        <div class="form-group">
-                            <label for="length">Length (feet):</label>
-                            <input type="number" id="length" name="length" min="5" max="100" value="20">
-                        </div>
-                        <div class="form-group">
-                            <label for="width">Width (feet):</label>
-                            <input type="number" id="width" name="width" min="5" max="100" value="15">
-                        </div>
-                    </div>
-
-                    <!-- Photo Upload -->
-                    <div id="uploadSection" class="form-group" style="display: none;">
-                        <input type="file" id="photo" name="photo" accept="image/*" style="display: none;">
-                        <div class="upload-area">
-                            <div style="text-align: center;">
-                                <i>📸</i>
-                                <p>Click to upload floor plan image</p>
-                                <p style="font-size: 0.8rem; color: #718096;">Supports JPG, PNG - Max 5MB</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button type="button" id="generateBtn" class="generate-btn">
-                        🚀 Generate Floor Plans
+                    <button id="getStartedBtn" class="cta-button">
+                        Generate Your Floor Plan
+                        <span class="button-arrow">→</span>
                     </button>
-                </form>
-            </div>
-
-            <!-- Results Section -->
-            <div class="results-section">
-                <h2>Generated Floor Plans</h2>
-                <div id="resultsSection">
-                    <div style="text-align: center; padding: 40px; color: #718096;">
-                        <p>Your AI-generated floor plans will appear here</p>
-                        <p>⬅️ Configure your requirements and click "Generate"</p>
+                </div>
+                <div class="hero-visual">
+                    <div class="visual-card">
+                        <div class="floorplan-preview">
+                            <div class="room bedroom"></div>
+                            <div class="room living"></div>
+                            <div class="room kitchen"></div>
+                            <div class="room bathroom"></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+    </section>
 
-        <div class="footer">
-            <p>SmartSpaces AI • Architectural Planning Made Simple</p>
-            <p>Powered by Computer Vision & Machine Learning</p>
+    <!-- Main App Section (Hidden Initially) -->
+    <section id="app" class="app-section" style="display: none;">
+        <div class="app-container">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-content">
+                    <div class="back-to-home" id="backToHome">
+                        <span class="back-arrow">←</span>
+                        Back to Home
+                    </div>
+                    <h1 class="app-title">Floor Plan Generator</h1>
+                    <div class="header-actions">
+                        <button class="help-button" onclick="showHelp()">?</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Input Section -->
+                <section class="input-section card">
+                    <h2 class="section-title">Design Requirements</h2>
+                    
+                    <div class="form-group">
+                        <label for="bedrooms">Number of Bedrooms</label>
+                        <input type="number" id="bedrooms" min="1" max="5" value="2" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bathrooms">Number of Bathrooms</label>
+                        <input type="number" id="bathrooms" min="1" max="4" value="1" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Input Method</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" id="dimensionsType" name="inputType" value="dimensions" checked>
+                                <label for="dimensionsType">
+                                    <span class="radio-icon">📐</span>
+                                    Dimensions
+                                </label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" id="uploadType" name="inputType" value="upload">
+                                <label for="uploadType">
+                                    <span class="radio-icon">📁</span>
+                                    Upload Floor Plan
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="dimensionsSection" class="input-subsection">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="length">Length (feet)</label>
+                                <input type="number" id="length" min="10" max="100" value="30" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="width">Width (feet)</label>
+                                <input type="number" id="width" min="10" max="100" value="20" class="form-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="uploadSection" class="input-subsection" style="display: none;">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-content">
+                                <div class="upload-icon">📁</div>
+                                <p class="upload-text">Click to upload floor plan image</p>
+                                <p class="upload-subtext">PNG, JPG up to 5MB</p>
+                            </div>
+                            <input type="file" id="photo" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+
+                    <button id="generateBtn" class="generate-button">
+                        <span class="button-text">Generate Floor Plans</span>
+                        <span class="button-loading" style="display: none;">
+                            <div class="loading-spinner"></div>
+                            Generating...
+                        </span>
+                    </button>
+                </section>
+
+                <!-- Results Section -->
+                <section class="results-section card">
+                    <h2 class="section-title">Generated Floor Plans</h2>
+                    <div id="resultsSection" class="results-content">
+                        <div class="empty-state">
+                            <div class="empty-icon">🏠</div>
+                            <h3>No Plans Generated Yet</h3>
+                            <p>Enter your requirements and click "Generate Floor Plans" to get started.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </section>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>How It Works</h3>
+                <button class="close-button" onclick="hideHelp()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="help-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Set Requirements</h4>
+                        <p>Specify the number of bedrooms and bathrooms you need.</p>
+                    </div>
+                </div>
+                <div class="help-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Choose Input Method</h4>
+                        <p>Provide dimensions or upload an existing floor plan for enhancement.</p>
+                    </div>
+                </div>
+                <div class="help-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Generate Plans</h4>
+                        <p>Our AI creates multiple optimized layout options for you to choose from.</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 

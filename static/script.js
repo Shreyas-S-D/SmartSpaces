@@ -1,3 +1,4 @@
+
 class SmartSpacesApp {
     constructor() {
         this.currentPlans = [];
@@ -5,6 +6,10 @@ class SmartSpacesApp {
     }
 
     initEventListeners() {
+        // Navigation
+        document.getElementById('getStartedBtn').addEventListener('click', () => this.showApp());
+        document.getElementById('backToHome').addEventListener('click', () => this.showLanding());
+
         // Input type change
         document.querySelectorAll('input[name="inputType"]').forEach(radio => {
             radio.addEventListener('change', (e) => this.toggleInputType(e.target.value));
@@ -12,13 +17,25 @@ class SmartSpacesApp {
 
         // File upload
         const fileInput = document.getElementById('photo');
-        const uploadArea = document.querySelector('.upload-area');
+        const uploadArea = document.getElementById('uploadArea');
         
         uploadArea.addEventListener('click', () => fileInput.click());
         fileInput.addEventListener('change', (e) => this.handleFileSelect(e));
         
         // Generate button
         document.getElementById('generateBtn').addEventListener('click', () => this.generatePlan());
+    }
+
+    showApp() {
+        document.getElementById('landing').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+        document.body.style.background = 'var(--background-alt)';
+    }
+
+    showLanding() {
+        document.getElementById('app').style.display = 'none';
+        document.getElementById('landing').style.display = 'block';
+        document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
     }
 
     toggleInputType(type) {
@@ -36,7 +53,7 @@ class SmartSpacesApp {
 
     handleFileSelect(event) {
         const file = event.target.files[0];
-        const uploadArea = document.querySelector('.upload-area');
+        const uploadArea = document.getElementById('uploadArea');
         
         if (file) {
             if (!file.type.startsWith('image/')) {
@@ -52,10 +69,10 @@ class SmartSpacesApp {
             const reader = new FileReader();
             reader.onload = (e) => {
                 uploadArea.innerHTML = `
-                    <div style="text-align: center;">
-                        <i>📁</i>
-                        <p>File selected: ${file.name}</p>
-                        <p style="font-size: 0.8rem; color: #718096;">Click to change</p>
+                    <div class="upload-content">
+                        <div class="upload-icon">✅</div>
+                        <p class="upload-text">File selected: ${file.name}</p>
+                        <p class="upload-subtext">Click to change</p>
                     </div>
                 `;
             };
@@ -89,7 +106,7 @@ class SmartSpacesApp {
             const width = parseInt(document.getElementById('width').value);
             
             if (!length || !width || length < 5 || width < 5) {
-                this.showError('Please enter valid dimensions (minimum 5x5)');
+                this.showError('Please enter valid dimensions (minimum 5x5 feet)');
                 return;
             }
             
@@ -128,7 +145,7 @@ class SmartSpacesApp {
             }
 
             if (result.success) {
-                this.currentPlans = result.plans; // Store plans for details
+                this.currentPlans = result.plans;
                 this.displayResults(result.plans, result.message);
             } else {
                 throw new Error(result.error || 'Generation failed');
@@ -181,7 +198,7 @@ class SmartSpacesApp {
                         }
                     </div>
                     <div class="plan-info">
-                        <h4>Option ${optionNum}</h4>
+                        <h4>Option ${optionNum}: ${this.formatLayoutType(plan.layout_type)}</h4>
                         <div class="plan-stats">
                             <span>Utilization: ${roomStats.utilization_rate || 'N/A'}%</span>
                             <span>Bedrooms: ${roomStats.bedroom || 0}</span>
@@ -196,15 +213,42 @@ class SmartSpacesApp {
         resultsSection.innerHTML = plansHTML;
     }
 
+    formatLayoutType(layoutType) {
+        const types = {
+            'standard': 'Standard',
+            'compact': 'Compact',
+            'open': 'Open Concept'
+        };
+        return types[layoutType] || layoutType;
+    }
+
     showLoading() {
+        const generateBtn = document.getElementById('generateBtn');
+        const buttonText = generateBtn.querySelector('.button-text');
+        const buttonLoading = generateBtn.querySelector('.button-loading');
+        
+        buttonText.style.display = 'none';
+        buttonLoading.style.display = 'flex';
+        generateBtn.disabled = true;
+
         const resultsSection = document.getElementById('resultsSection');
         resultsSection.innerHTML = `
-            <div class="loading">
-                <div class="loading-spinner"></div>
-                <p>AI is generating your floor plans...</p>
-                <p style="font-size: 0.9rem; color: #718096;">This may take a few seconds</p>
+            <div class="empty-state">
+                <div class="loading-spinner" style="width: 3rem; height: 3rem; margin: 0 auto 1rem;"></div>
+                <h3>Generating Your Floor Plans</h3>
+                <p>Our AI is creating optimized layouts for your space...</p>
             </div>
         `;
+    }
+
+    hideLoading() {
+        const generateBtn = document.getElementById('generateBtn');
+        const buttonText = generateBtn.querySelector('.button-text');
+        const buttonLoading = generateBtn.querySelector('.button-loading');
+        
+        buttonText.style.display = 'block';
+        buttonLoading.style.display = 'none';
+        generateBtn.disabled = false;
     }
 
     showError(message) {
@@ -214,8 +258,28 @@ class SmartSpacesApp {
                 ${message}
             </div>
         `;
+        this.hideLoading();
     }
 }
 
+// Help modal functions
+function showHelp() {
+    document.getElementById('helpModal').style.display = 'flex';
+}
+
+function hideHelp() {
+    document.getElementById('helpModal').style.display = 'none';
+}
+
+// Close modal when clicking outside
+document.addEventListener('click', (e) => {
+    const modal = document.getElementById('helpModal');
+    if (e.target === modal) {
+        hideHelp();
+    }
+});
+
 // Initialize the app when the page loads
-const app = new SmartSpacesApp();
+document.addEventListener('DOMContentLoaded', () => {
+    new SmartSpacesApp();
+});
