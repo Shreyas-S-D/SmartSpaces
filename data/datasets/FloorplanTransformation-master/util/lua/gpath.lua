@@ -1,3 +1,0 @@
-local gpath = {}
-
-return gpath
