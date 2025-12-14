@@ -1,4 +1,22 @@
-core/*.pth
-data/models/*.pth
-data/processed/
-data/datasets/
+# ---- Environment ----
+.env
+__pycache__/
+*.pyc
+
+# ---- Large folders (SKIP) ----
+static/
+data/
+frontend/
+
+# ---- ML models ----
+*.pth
+*.pt
+*.h5
+*.onnx
+*.npz
+*.npy
+*.ckpt
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
